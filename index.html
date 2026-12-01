@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tareas Escolares</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>EduTasks</h2>
+        <p>Gestión Escolar</p>
+    </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="#inicio" class="menu-activo">
+            <span>▦</span> Panel principal
+        </a>
+
+        <a href="#tareas">
+            <span>☷</span> Mis tareas
+        </a>
+
+        <a href="#nueva-tarea">
+            <span>＋</span> Nueva tarea
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        <p>Sistema de Gestión Escolar</p>
+    </div>
+
+</aside>
+
+<main class="contenido-principal" id="inicio">
+
+    <header class="encabezado">
+        <div>
+            <h1>Panel de control</h1>
+            <p>Organiza y administra tus tareas escolares</p>
+        </div>
+    </header>
+
+    <div class="estadisticas">
+
+        <div class="tarjeta">
+            <h3>Total de tareas</h3>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Pendientes</h3>
+            <h2 id="pendientes">0</h2>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Completadas</h3>
+            <h2 id="completadas">0</h2>
+        </div>
+
+    </div>
+
+    <h3 id="nueva-tarea">Registrar nueva tarea</h3>
+
+    <div id="mensaje-exito" class="alerta-exito"
+         style="display:none;" role="status">
+        <span class="alerta-icono">✓</span>
+        <div>
+            <strong>¡Operación exitosa!</strong>
+            <p>¡Tarea registrada correctamente!</p>
+        </div>
+    </div>
+
+    <p id="error" style="color:red;" role="alert"></p>
+
+    <form id="formulario" class="formulario-tarea">
+
+        <div class="formulario-encabezado">
+            <h4>Información de la tarea</h4>
+            <p>Completa los datos para registrar una nueva actividad.</p>
+        </div>
+
+        <div class="campo">
+            <label for="nombre">Nombre de la tarea</label>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                maxlength="255"
+                placeholder="Ej. Proyecto de programación"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea
+                id="descripcion"
+                name="descripcion"
+                placeholder="Escribe una breve descripción de la actividad..."
+            ></textarea>
+        </div>
+
+        <div class="campo">
+            <label for="fecha_entrega">Fecha de entrega</label>
+            <input
+                type="date"
+                id="fecha_entrega"
+                name="fecha_entrega"
+                required
+            >
+        </div>
+
+        <div class="formulario-acciones">
+            <button type="reset" class="btn-limpiar">
+                Limpiar
+            </button>
+
+            <button type="submit" class="btn-guardar">
+                + Guardar tarea
+            </button>
+        </div>
+
+    </form>
+
+    <hr>
+
+    <h3 id="tareas">Lista de tareas escolares</h3>
+
+    <div class="buscador-tareas">
+        <span>🔍</span>
+        <input
+            type="text"
+            id="buscarTarea"
+            placeholder="Buscar tarea por nombre..."
+            autocomplete="off"
+        >
+    </div>
+
+    <div class="filtros-tareas">
+
+        <a href="#tareas" data-filtro="todas"
+           class="filtro-activo">
+            Todas
+        </a>
+
+        <a href="#tareas" data-filtro="pendiente">
+            Pendientes
+        </a>
+
+        <a href="#tareas" data-filtro="completada">
+            Completadas
+        </a>
+
+    </div>
+
+    <table id="tablaTareas" border="1"
+           cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Fecha de entrega</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaTareas"></tbody>
+    </table>
+
+    <p id="sinTareas">
+        No hay tareas registradas todavía.
+    </p>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
