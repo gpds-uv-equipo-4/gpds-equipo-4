@@ -1,0 +1,9 @@
+# GE4-45: Notificaciones y confirmación al eliminar tareas
+
+## Descripción
+Agrega retroalimentación visual mediante alertas flotantes (*toasts*) cuando el estudiante registra o completa una tarea, además de un diálogo de confirmación previo a la eliminación de registros.
+
+## Criterios de aceptación verificados
+- [x] Se muestra una notificación visual de éxito al registrar o completar una actividad.
+- [x] Se solicita confirmación explícita antes de borrar definitivamente una tarea.
+- [x] Las alertas desaparecen automáticamente después de 3 segundos sin bloquear la pantalla.
